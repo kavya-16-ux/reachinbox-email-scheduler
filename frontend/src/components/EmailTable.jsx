@@ -1,13 +1,7 @@
 import React from 'react';
-import { ScheduledEmail } from '../utils/api';
 import { CheckCircle2, Clock, AlertTriangle, RefreshCw } from 'lucide-react';
 
-interface EmailTableProps {
-  emails: ScheduledEmail[];
-  loading: boolean;
-}
-
-export default function EmailTable({ emails, loading }: EmailTableProps) {
+export default function EmailTable({ emails = [], loading = false }) {
   if (loading) {
     return (
       <div className="p-8 text-center text-sm text-slate-500 flex items-center justify-center gap-2">
@@ -17,7 +11,7 @@ export default function EmailTable({ emails, loading }: EmailTableProps) {
     );
   }
 
-  if (emails.length === 0) {
+  if (!emails || emails.length === 0) {
     return (
       <div className="p-12 text-center text-sm text-slate-400 bg-white rounded-xl border border-slate-200">
         No emails found matching your filter or query.
@@ -25,7 +19,7 @@ export default function EmailTable({ emails, loading }: EmailTableProps) {
     );
   }
 
-  const getStatusBadge = (status: string) => {
+  const getStatusBadge = (status) => {
     switch (status) {
       case 'SENT':
         return (

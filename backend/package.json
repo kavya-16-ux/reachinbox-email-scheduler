@@ -1,38 +1,29 @@
 {
   "name": "backend",
   "version": "1.0.0",
-  "description": "",
-  "main": "dist/server.js",
-  "scripts": {
-    "dev": "ts-node-dev --respawn --transpile-only src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "description": "ReachInbox Email Scheduler Backend in Pure JavaScript",
+  "main": "src/server.js",
   "type": "commonjs",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev"
+  },
   "dependencies": {
-    "@bull-board/api": "^9.11.0",
-    "@bull-board/express": "^9.11.0",
-    "@elastic/elasticsearch": "^8.17.0",
-    "@prisma/client": "^5.22.0",
-    "axios": "^1.21.0",
-    "bullmq": "^6.7.1",
-    "cors": "^2.8.6",
-    "dotenv": "^18.0.9",
-    "express": "^5.3.0",
-    "ioredis": "^6.0.0",
-    "mysql2": "^3.24.6",
-    "nodemailer": "^10.3.1"
+    "@elastic/elasticsearch": "^8.13.0",
+    "@prisma/client": "^5.14.0",
+    "axios": "^1.7.0",
+    "bullmq": "^5.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "ioredis": "^5.4.1",
+    "nodemailer": "^6.9.13"
   },
   "devDependencies": {
-    "@types/cors": "^2.8.19",
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.6",
-    "@types/nodemailer": "^8.0.2",
-    "prisma": "^5.22.0",
-    "ts-node-dev": "^2.0.0",
-    "typescript": "^6.0.3"
+    "@bull-board/api": "^5.17.0",
+    "@bull-board/express": "^5.17.0",
+    "prisma": "^5.14.0"
   }
 }

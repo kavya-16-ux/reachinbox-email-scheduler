@@ -1,7 +1,7 @@
-import { Queue } from 'bullmq';
-import { redisConnection } from '../config/redis';
+const { Queue } = require('bullmq');
+const { redisConnection } = require('../config/redis');
 
-export const emailQueue = new Queue('email-queue', {
+const emailQueue = new Queue('email-queue', {
   connection: redisConnection,
   defaultJobOptions: {
     attempts: 3,
@@ -13,3 +13,5 @@ export const emailQueue = new Queue('email-queue', {
     removeOnFail: false,
   },
 });
+
+module.exports = { emailQueue };

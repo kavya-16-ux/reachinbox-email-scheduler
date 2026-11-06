@@ -5,12 +5,12 @@ import Navbar from '../components/Navbar';
 import StatsCard from '../components/StatsCard';
 import EmailTable from '../components/EmailTable';
 import EmailModal from '../components/EmailModal';
-import { api, ScheduledEmail } from '../utils/api';
+import { api } from '../utils/api';
 import { Mail, Clock, CheckCircle2, Search, RefreshCw } from 'lucide-react';
 
 export default function Dashboard() {
-  const [activeTab, setActiveTab] = useState<'SCHEDULED' | 'SENT'>('SCHEDULED');
-  const [emails, setEmails] = useState<ScheduledEmail[]>([]);
+  const [activeTab, setActiveTab] = useState('SCHEDULED');
+  const [emails, setEmails] = useState([]);
   const [loading, setLoading] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -41,7 +41,7 @@ export default function Dashboard() {
     return () => clearInterval(interval);
   }, [fetchEmails]);
 
-  const handleConnectSlack = async (e: React.FormEvent) => {
+  const handleConnectSlack = async (e) => {
     e.preventDefault();
     try {
       await api.post('/slack/connect', {
@@ -50,7 +50,7 @@ export default function Dashboard() {
       });
       alert('Slack Webhook connected successfully!');
       setIsSlackOpen(false);
-    } catch (err: any) {
+    } catch (err) {
       alert(err.response?.data?.error || 'Failed to connect Slack');
     }
   };
