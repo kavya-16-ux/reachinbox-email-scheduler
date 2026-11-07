@@ -6,6 +6,7 @@ A distributed, fault-tolerant email dispatch and scheduling platform designed to
 
 ## Architecture Overview
 
+```text
 +---------------------------------------+
 |    Frontend: Next.js 14 + NextAuth    |
 +---------------------------------------+
